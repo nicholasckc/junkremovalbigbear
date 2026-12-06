@@ -164,7 +164,10 @@ def service_pages():
         emit(path, page(path, c['title'], c['desc'], body, [business_ld(), service_ld(c['name'], strip_tags(c['lead']), path, stype=c['stype']), faq_ld(c['faqs'], path), crumbs_ld(crumbs)]), '0.8')
 VRT_FAQ = [
  ('Can you remove junk between guest checkout and check-in?', 'Yes. Send photos and your checkout and check-in times, and we schedule inside that window, 7 days a week, subject to availability.'),
+ ('Can you work from a lockbox if the owner is away?', f'Yes. Most Big Bear vacation rentals are managed remotely. Send photos, approve the quote, and leave lockbox or gate-code access. We clear the bulky items in the checkout-to-check-in gap and send before-and-after photos when we lock up. Call or text {BIZ["phone"]}.'),
+ ('Do you send before-and-after photos?', 'Yes. When the haul-away is done and we lock up, we send before-and-after photos so you and your property manager have a record for the next guest check-in.'),
  ('Can my property manager arrange everything?', 'Yes. Managers and co-hosts can send photos, approve quotes and arrange lockbox access. We send before-and-after photos when we lock up.'),
+ ('Can you handle a turnover while I am off the mountain?', 'Yes. Off-mountain owners text or WhatsApp photos plus the checkout and check-in window, approve the quote remotely, leave lockbox or garage-code access, and get photo proof when the job is done — no need to drive up.'),
  ('Do you remove old hot tubs from rentals?', 'Yes. After a technician disconnects power and plumbing, we cut down, remove and haul away the spa.'),
  ('Do you do the regular cleaning?', 'No. We handle bulky items and junk — the things too big for your cleaning crew.'),
 ]
@@ -225,9 +228,10 @@ def weed():
     crumbs = [('Home', '/'), ('Services', '/services/'), ('Weed Clearing & Abatement', path)]
     rows = ''.join(f'<tr><td><b>{a}</b></td><td>{b}</td><td>{c}</td></tr>' for a, b, c in WEED_ROWS)
     body = page_hero(crumbs, 'Fire-safety clearing + haul-away in one visit', 'Weed Abatement &amp; Defensible Space Clearing in Big Bear',
-        'Got a weed abatement letter from Big Bear Fire? We clear weeds, pine needles, brush and low limbs to the fire department\'s defensible space checklist — and haul every bit away the same visit. Free on-site quotes.', img=P('weed-clearing-crew')) + \
+        'Got a Big Bear Fire letter? We clear weeds, pine needles, brush and low limbs to the fire department\'s defensible space checklist and haul every bit away the same visit. Text a few photos of the lot to (425) 233-2945 for a free quote — or ask us to come out and quote on-site.', img=P('weed-clearing-crew')) + \
         photo_slot('real before/after photo of a cleared lot (no house numbers or faces)') + f'''
 <section><div class="wrap two"><div class="prose">
+<div class="note"><h2 style="font-size:1.15rem;margin-top:0">Got a Big Bear Fire letter?</h2><p style="margin:0">We clear weeds, pine needles, brush and low limbs to Big Bear Fire&apos;s defensible space checklist — and haul every bit away the same visit. Text a few photos of the lot (or the letter) to <a href="sms:+14252332945">(425) 233-2945</a> for a free quote, or ask us to come out and quote on-site. Off-mountain owners can approve remotely and get before-and-after photos when we finish.</p></div>
 <h2>What we clear</h2><ul>
 <li><b>Weeds and dry grass</b> — cut below 4 inches across the property</li>
 <li><b>Pine needles and forest litter</b> — cleared around the house and reduced to about 2 inches elsewhere</li>
@@ -266,7 +270,7 @@ def weed():
 <section><div class="wrap"><div class="note"><h2 style="font-size:1.15rem;margin-top:0">Big Bear weed &amp; fire help</h2><p style="margin:0">We clear lots for Big Bear Fire abatement letters, Priority Defensible Space and seasonal brush, then haul the green waste. Pair this page with our <a href="/guides/big-bear-fire-abatement-letter/">fire abatement letter guide</a> and <a href="/guides/hot-tub-removal-big-bear/">hot tub removal</a> when the same visit can cover more than weeds. Call or text <a href="tel:+14252332945">(425) 233-2945</a> for a free on-site quote.</p></div></div></section>
 {cta_band("Don't wait for the inspection", 'Book a free on-site quote for clearing and haul-away — call, or text us a few photos of the lot.')}'''
     emit(path, page(path, 'Weed Abatement Big Bear | Defensible Space & Weed Clearing',
-        'Weed abatement letter from Big Bear Fire? We clear weeds, pine needles, brush and low limbs to the defensible space checklist and haul it off. Free quotes.',
+        'Got a Big Bear Fire letter? We clear weeds, pine needles, brush and low limbs to the defensible space checklist and haul it away the same visit. Text photos to (425) 233-2945 for a free quote.',
         body, [business_ld(), service_ld('Weed clearing and fire abatement', 'Weed, pine needle, brush and low-limb clearing to Big Bear Fire defensible space requirements, with same-visit haul-away.', path, stype='Weed abatement'), faq_ld(WEED_FAQ, path), crumbs_ld(crumbs)]), '0.9')
 LOC_FAQ = [
  ('What areas do you serve?', 'The Big Bear Valley: Big Bear Lake (including Boulder Bay, Fox Farm and the Village), Big Bear City, Moonridge, Sugarloaf, Fawnskin, Erwin Lake and Baldwin Lake.'),
