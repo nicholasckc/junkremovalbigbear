@@ -253,7 +253,7 @@ SERVICES_CONTENT['snow-removal'] = dict(
  h1='Snow Plowing &amp; Snow Removal in Big Bear',
  lead='When a storm buries the driveway, we clear it: driveway plowing, walkways, steps and decks for homes, cabins and vacation rentals across the Big Bear Valley, all winter long (November through March).',
  sections=[
-  ('Snow removal in Big Bear: the short answer', f'''<p><b>Junk Removal Big Bear</b> plows driveways and clears snow from walkways, steps and decks across the Big Bear Valley during the winter season, roughly November through March. We cover Big Bear Lake, Big Bear City, Moonridge, Sugarloaf, Fawnskin, Erwin Lake and Baldwin Lake. Call or text <a href="{BIZ["tel_link"]}">{P}</a>, 8 AM–10 PM, 7 days a week (WhatsApp works on the same number). We don\'t publish prices: send a photo of the driveway and your street for a quick answer, and the price is confirmed before any work starts.</p>'''),
+  ('Snow removal in Big Bear: the short answer', f'''<p><b>Junk Removal Big Bear</b> plows driveways and clears snow from walkways, steps and decks across the Big Bear Valley during the winter season, roughly November through March. We cover Big Bear Lake, Big Bear City, Moonridge, Sugarloaf, Fawnskin, Erwin Lake and Baldwin Lake. Call or text <a href="{BIZ["tel_link"]}">{BIZ["phone"]}</a>, 8 AM–10 PM, 7 days a week (WhatsApp works on the same number). We don\'t publish prices: send a photo of the driveway and your street for a quick answer, and the price is confirmed before any work starts.</p>'''),
   ('What we clear', '''<ul>
 <li>Driveways and parking pads, so you can get the car in and out</li>
 <li>Walkways, front steps and paths to the door</li>
