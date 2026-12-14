@@ -309,8 +309,10 @@ def area_pages():
         src = ''.join(f'<li><a href="{SRC[k][1]}" rel="noopener">{SRC[k][0]}</a></li>' for k in c['sources'])
         flag = f'<!-- {c["flag"]} -->' if c.get('flag') else ''
         others = '<ul class="chips">' + ''.join(f'<li><a href="/location/{s}/">{n}</a></li>' for s, n in AREAS if s != slug) + '</ul>'
-        faqs = c['faqs'] + [
-            (f'Who does junk removal in {c["name"]}?', f'Junk Removal Big Bear serves {c["name"]} and the rest of the Big Bear Valley, 8 AM–10 PM, 7 days a week. Call or text {BIZ["phone"]}, or ask for a free on-site quote.'),
+        # Shared template FAQs. Skip the generic "Who does junk removal" entry when the area's own FAQ list already has that question (Big Bear Lake), so it is not shown twice.
+        shared = [] if any(strip_tags(q).strip().lower() == f'who does junk removal in {c["name"]}?'.lower() for q, _ in c['faqs']) else [
+            (f'Who does junk removal in {c["name"]}?', f'Junk Removal Big Bear serves {c["name"]} and the rest of the Big Bear Valley, 8 AM–10 PM, 7 days a week. Call or text {BIZ["phone"]}, or ask for a free on-site quote.')]
+        faqs = c['faqs'] + shared + [
             (f'Do you do weed abatement in {c["name"]}?', f'Yes. We clear weeds, pine needles and brush to defensible space standards in {c["name"]} and haul the debris away the same visit.' + (' In Fawnskin, inspections and notices come from San Bernardino County Fire.' if slug == 'fawnskin' else ''))]
         c = dict(c, faqs=faqs)
         guides_html = ''.join(f'<li><a href="{u}">{t}</a></li>' for u, t in AREA_GUIDES)
@@ -459,7 +461,7 @@ def extras():
     write('/robots.txt', '# Junk Removal Big Bear: search engines and AI assistants are welcome to crawl and cite this site.\n'
           'User-agent: *\nAllow: /\n\n' + ''.join(f'User-agent: {b}\nAllow: /\n\n' for b in bots) + f'Sitemap: {SITE}/sitemap.xml\n')
     svc = '\n'.join(f'- [{n}]({SITE}{p}): {strip_tags(d)}' for p, n, d, _ in SERVICES_ALL)
-    areas = '\n'.join(f'- [Junk removal in {AREAS_CONTENT[s]["name"]}]({SITE}/location/{s}/) (ZIP {AREAS_CONTENT[s]["zip"]})' for s, _ in AREAS)
+    areas = '\n'.join(f'- [Junk removal in {AREAS_CONTENT[s]["name"]}]({SITE}/location/{s}/) (ZIP {AREAS_CONTENT[s]["zip"]})' + (' — includes a comparison of junk removal vs. hauling it yourself (Big Bear Disposal bulky pickup, Clean Bear Site, transfer station) and FAQs on bulky pickup, shed or deck tear-out debris, winter pickups and preparing for a pickup.' if s == 'big-bear-lake' else '') for s, _ in AREAS)
     gd = '\n'.join(f'- [{strip_tags(g["h1"])}]({SITE}/guides/{g["slug"]}/): {g["desc"]}' for g in GUIDES)
     faq = '\n'.join(f'- **{strip_tags(q)}** {html.unescape(strip_tags(a))}' for q, a in HOME_FAQ)
     write('/llms.txt', f'''# {BIZ["name"]}
