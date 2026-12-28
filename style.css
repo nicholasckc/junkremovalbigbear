@@ -215,3 +215,19 @@ td,th{overflow-wrap:anywhere}
 .answers h3{margin:0 0 10px;font-size:1.15rem}
 .answers p{margin:0;font-size:1rem;line-height:1.5}
 .answers a{display:inline-block;margin-top:10px}
+
+/* Transfer station vs. full-service comparison */
+.transfer-compare tbody th{background:transparent;color:inherit;font-weight:600}
+@media(max-width:640px){
+ .transfer-compare,.transfer-compare tbody,.transfer-compare tr,.transfer-compare th,.transfer-compare td{display:block;width:100%;box-sizing:border-box}
+ .transfer-compare thead{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+ .transfer-compare tr{border-bottom:1px solid var(--line);padding:8px 0}
+ .transfer-compare tr:last-child{border-bottom:0}
+ .transfer-compare th,.transfer-compare td{border-bottom:0;padding:5px 13px}
+ .transfer-compare td::before{content:attr(data-label);display:block;font-weight:600;font-size:.82rem;margin-bottom:2px}
+}
+@media(min-width:641px){
+ .transfer-compare{table-layout:fixed}
+ .transfer-compare th:first-child{width:20%}
+ .transfer-compare th,.transfer-compare td{overflow-wrap:normal;word-break:normal;hyphens:manual}
+}
